@@ -20,6 +20,8 @@ build/
 htmlcov/
 
 # Your corpus lives here, not in git (see docs/bring-your-own-domain.md)
+data/corpus.jsonl
+data/feed_state.json
 data/raw/*
 data/interim/*
 data/processed/*
