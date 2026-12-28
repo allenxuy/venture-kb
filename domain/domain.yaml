@@ -1,105 +1,133 @@
-# ---------------------------------------------------------------------------
-# The domain profile. This file, the prompts/ folder next to it, and
-# eval_seed_questions.jsonl are the ONLY things you edit to point the kit at
-# a new scientific field. See domain/README.md for a guided walkthrough.
+# Model-drafted ontology, awaiting your review.
 #
-# Written by the sci-rag setup wizard. Re-run it with `sci-rag init`, or just
-# edit this file: it is validated by the same model the kit reads it with.
-# ---------------------------------------------------------------------------
+# The retrieval: and compression: blocks below were carried over from your
+# current domain.yaml untouched. They are tuned numbers an ablation earned,
+# not domain semantics, so nothing here proposes changes to them.
+#
+# The guiding comments from the shipped domain.yaml are not reproduced here.
+# Review this file, then move it over domain.yaml, or re-run with --apply.
 
-name: My Scientific KB
-description: A short description of your domain.
+name: Venture Capital Research KB
+description: Investment theses, market views, and portfolio companies from venture capital
+  firms' public research articles.
 entity_types:
-- name: Feedstock
-  description: A biomass or residue stream (almond prunings, rice straw, walnut shells)
-- name: Crop
-  description: The crop a residue comes from (almonds, rice, grapes)
-- name: Region
-  description: A geographic area (a county, a valley, a state)
-- name: ConversionProcess
-  description: A process turning feedstock into products (gasification, anaerobic digestion,
-    pyrolysis)
+- name: Firm
+  description: A venture capital firm publishing research or making investments (Battery Ventures,
+    Insight Partners, Sequoia Capital, NEA)
+- name: Investor
+  description: A named partner, author, or investor at a firm (Aditya Naganath, Konstantine
+    Buhler, Aaron Jacobson)
+- name: Company
+  description: A startup or portfolio company discussed or funded by a firm (Goodfire, Snorkel
+    AI, DatologyAI, Cyera, Sana)
+- name: Technology
+  description: A technical approach, model, or infrastructure category (large language models,
+    AI gateways, GPUs, sequential compute, data curation)
+- name: Market
+  description: A sector or end market where companies compete (cybersecurity, healthcare,
+    enterprise software, knowledge work, drug discovery)
+- name: Thesis
+  description: An investment argument, prediction, or viewpoint held by a firm or investor
+    (AI will automate knowledge work, data quality is the bottleneck)
+- name: Investment
+  description: A funding event such as a seed round, venture round, acquisition, or new portfolio
+    investment (Our Investment in Goodfire, Sana's acquisition)
 - name: Product
-  description: An output of conversion (renewable diesel, biochar, biogas)
-- name: Property
-  description: A measured characteristic (moisture content, ash content, yield per acre)
-- name: Equipment
-  description: Machinery used in collection or conversion (chippers, balers, digesters)
-- name: Policy
-  description: A regulation, incentive, or standard affecting residue use
-- name: Organization
-  description: An agency, lab, company, or program
+  description: A product, platform, or tool named in an article (LiteLLM, Rippling AI, Snappt
+    fraud prevention platform)
+- name: Metric
+  description: A quantitative claim or benchmark (trillion-dollar market, 10x engineer productivity,
+    valuations, growth rates)
+- name: Geography
+  description: A country or region a firm or company operates in (Europe, United States, global)
 relation_types:
-- name: PRODUCES
-  description: Source yields target (a crop produces a residue; a process produces a product)
-- name: CONVERTED_BY
-  description: Feedstock is converted by a process
-- name: LOCATED_IN
-  description: Something is grown, collected, or sited in a region
-- name: HAS_PROPERTY
-  description: Feedstock or product has a measured property
-- name: REQUIRES
-  description: A process or activity needs an input, condition, or equipment
-- name: AFFECTS
-  description: A policy, practice, or property influences something
+- name: INVESTED_IN
+  description: A firm makes or announces an investment in a company
+- name: HOLDS_THESIS
+  description: A firm or investor argues a thesis or makes a prediction
+- name: OPERATES_IN
+  description: A company operates in a market or geography
+- name: BUILDS
+  description: A company builds or offers a product or technology
+- name: USES_TECHNOLOGY
+  description: A company or product relies on a technology
+- name: PART_OF
+  description: A product or technology is part of a larger stack or layer
 - name: COMPETES_WITH
-  description: Two uses or pathways compete for the same resource
+  description: Two companies or technologies compete in the same market
+- name: FOUNDED_BY
+  description: A company was founded by a named person
+- name: AUTHORED_BY
+  description: An article, thesis, or viewpoint is authored by an investor or firm
 query_classes:
-- name: availability
+- name: firm_viewpoint
   keywords:
-  - availability
-  - supply
-  - tons
-  - acreage
-  - yield
-  - county
-  - region
-  - much
-  hyde_instruction: 'Write as a regional biomass resource assessment would: name the region,
-    the crop and residue, and quantitative availability (tons per year, acres, yield per acre).
-
-    '
-- name: properties
+  - say
+  - argue
+  - thesis
+  - believe
+  - view
+  - think
+  - predict
+  - argument
+  hyde_instruction: Write a passage stating a venture capital firm's argument or prediction
+    about a market or technology.
+- name: investment_activity
   keywords:
-  - moisture
-  - ash
-  - composition
-  - content
-  - heating
-  - density
-  - lignin
-  - cellulose
-  hyde_instruction: 'Write as a feedstock characterization section would: report measured
-    properties with units and typical ranges.
-
-    '
-- name: conversion
+  - invest
+  - investment
+  - invested
+  - funding
+  - round
+  - led
+  - portfolio
+  - acquisition
+  hyde_instruction: Write a passage announcing a venture capital firm's investment in a company
+    and the reason for it.
+- name: market_trends
   keywords:
-  - conversion
-  - process
-  - digestion
-  - pyrolysis
-  - gasification
-  - fermentation
-  - produce
-  - biofuel
-  hyde_instruction: 'Write as a process description would: name the conversion technology,
-    operating conditions, inputs, and product yields.
-
-    '
-- name: logistics
+  - market
+  - trend
+  - growth
+  - forecast
+  - predictions
+  - future
+  - '2027'
+  hyde_instruction: Write a passage describing market trends and forecasts in a technology
+    sector.
+- name: technology_categories
   keywords:
-  - collection
-  - transport
-  - storage
-  - cost
-  - baling
-  - chipping
-  - logistics
-  hyde_instruction: 'Write as a supply chain analysis would: describe collection methods,
-    equipment, storage, and costs per ton.
-
-    '
+  - ai
+  - infrastructure
+  - application
+  - agents
+  - model
+  - gpu
+  - data
+  - compute
+  - llm
+  hyde_instruction: Write a passage explaining a technology category such as AI infrastructure,
+    agents, or data platforms.
+- name: company_profiles
+  keywords:
+  - company
+  - founder
+  - startup
+  - portfolio
+  - built
+  - product
+  hyde_instruction: Write a passage profiling a startup, its founders, product, and market.
+- name: competing_views
+  keywords:
+  - compare
+  - versus
+  - different
+  - debate
+  - disagree
+  - contrast
+  - views
+  hyde_instruction: Write a passage comparing how different venture capital firms view the
+    same topic.
 retrieval:
   weights:
     vector: 1.5

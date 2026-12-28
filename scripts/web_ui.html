@@ -1,0 +1,474 @@
+<!doctype html>
+<title>Venture KB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #f6f6f4;
+    --panel: #ffffff;
+    --ink: #1b1b19;
+    --muted: #8a8a85;
+    --line: #e7e7e2;
+    --pill-bg: #f0f0f0;
+    --pill-ink: #8a8a8a;
+    --accent: #1b1b19;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151517;
+      --panel: #1d1d20;
+      --ink: #ececea;
+      --muted: #8b8b91;
+      --line: #2b2b30;
+      --pill-bg: #2a2a2f;
+      --pill-ink: #9a9aa1;
+      --accent: #ececea;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 16px 64px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  form {
+    display: flex;
+    gap: 8px;
+  }
+  #q {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 980px;
+    background: var(--panel);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+  }
+  #q::placeholder { color: var(--muted); }
+  #q:focus {
+    outline: none;
+    border-color: var(--ink);
+  }
+  button {
+    height: 42px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 980px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .example {
+    padding: 6px 11px;
+    border: none;
+    border-radius: 980px;
+    background: var(--pill-bg);
+    color: var(--pill-ink);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .example:hover { color: var(--ink); }
+  .status {
+    margin: 22px 2px 10px;
+    min-height: 18px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  #answer { margin-top: 24px; }
+  .answer-card {
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+  }
+  .answer-label {
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+  }
+  .answer-body p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .answer-body p:last-child { margin-bottom: 0; }
+  .answer-body strong { font-weight: 600; }
+  .answer-body .ref {
+    color: var(--accent);
+    font-size: 11px;
+    text-decoration: none;
+    vertical-align: super;
+  }
+  .answer-body .ref:hover { text-decoration: underline; }
+  .answer-wait {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .answer-cites {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .answer-cites a,
+  .answer-cites span {
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.45;
+    text-decoration: none;
+    word-break: break-word;
+  }
+  .answer-cites a:hover { color: var(--ink); text-decoration: underline; }
+  .hit {
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 980px;
+    background: var(--pill-bg);
+    color: var(--pill-ink);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .hit h2 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+  .snippet {
+    margin: 0 0 10px;
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.82;
+  }
+  .cite {
+    color: var(--muted);
+    font-size: 11.5px;
+    text-decoration: none;
+    word-break: break-word;
+  }
+  a.cite:hover { color: var(--ink); text-decoration: underline; }
+  .empty {
+    padding: 24px 4px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  :focus-visible { outline: 2px solid #4a56d6; outline-offset: 2px; }
+  @media (max-width: 520px) {
+    main { padding-top: 36px; }
+    form { flex-direction: column; }
+    button { align-self: flex-end; }
+  }
+</style>
+
+<main>
+  <h1>venture kb</h1>
+  <p class="sub">ask a question across VC research articles from Battery Ventures, Insight Partners, NEA, and Sequoia Capital. get a short cited answer and the matching passages.</p>
+
+  <form id="ask" autocomplete="off">
+    <input id="q" name="q" type="text" placeholder="what did firms say about AI and software engineering?" aria-label="question">
+    <button id="send" type="submit">ask</button>
+  </form>
+
+  <div class="examples" aria-label="example questions">
+    <button class="example" type="button">What does Battery Ventures say about AI and knowledge work?</button>
+    <button class="example" type="button">Why is NEA investing in Positron AI?</button>
+    <button class="example" type="button">What is AI doing to software engineering jobs?</button>
+  </div>
+
+  <section id="answer" aria-live="polite"></section>
+  <div class="status" id="status" role="status"></div>
+  <section id="results" aria-live="polite"></section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('ask');
+  var input = document.getElementById('q');
+  var send = document.getElementById('send');
+  var status = document.getElementById('status');
+  var results = document.getElementById('results');
+  var answerEl = document.getElementById('answer');
+  var busy = false;
+  var urlByDoc = {};
+
+  function post(path, question) {
+    return fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: question })
+    }).then(function (r) {
+      return r.json().then(function (data) { return { ok: r.ok, data: data }; });
+    });
+  }
+
+  function ask(question) {
+    question = (question || '').trim();
+    if (!question || busy) return;
+    busy = true;
+    send.disabled = true;
+    urlByDoc = {};
+    results.innerHTML = '';
+    status.textContent = 'searching…';
+    answerEl.innerHTML = '<div class="answer-card"><div class="answer-label">generated answer</div><p class="answer-wait">writing answer…</p></div>';
+
+    var pending = 2;
+    function finished() {
+      pending -= 1;
+      if (pending <= 0) {
+        busy = false;
+        send.disabled = false;
+      }
+    }
+
+    post('/ask', question).then(function (res) {
+      if (res.ok) {
+        renderResults(res.data);
+      } else {
+        status.textContent = '';
+        renderMessage(res.data.error || 'could not search right now.');
+      }
+      finished();
+    }).catch(function () {
+      status.textContent = '';
+      renderMessage('could not reach the search service.');
+      finished();
+    });
+
+    post('/answer', question).then(function (res) {
+      if (res.ok) {
+        renderAnswer(res.data);
+      } else {
+        renderAnswerMessage(res.data.error || 'could not generate an answer right now.');
+      }
+      finished();
+    }).catch(function () {
+      renderAnswerMessage('could not reach the answer service.');
+      finished();
+    });
+  }
+
+  function renderMessage(text) {
+    var p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = text;
+    results.appendChild(p);
+  }
+
+  function renderAnswerMessage(text) {
+    answerEl.innerHTML = '';
+    var card = document.createElement('div');
+    card.className = 'answer-card';
+    var label = document.createElement('div');
+    label.className = 'answer-label';
+    label.textContent = 'generated answer';
+    card.appendChild(label);
+    var p = document.createElement('p');
+    p.className = 'answer-wait';
+    p.textContent = text;
+    card.appendChild(p);
+    answerEl.appendChild(card);
+  }
+
+  function escapeHTML(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function answerHTML(text, citeByIndex) {
+    var html = escapeHTML(text);
+    html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    html = html.replace(/\[(\d+)\]/g, function (m, n) {
+      var c = citeByIndex[n];
+      if (c && c.url) {
+        return '<a class="ref" href="' + escapeHTML(c.url) + '" target="_blank" rel="noopener noreferrer">[' + n + ']</a>';
+      }
+      return '[' + n + ']';
+    });
+    return html.split(/\n{2,}/).map(function (para) {
+      return '<p>' + para.replace(/\n/g, '<br>') + '</p>';
+    }).join('');
+  }
+
+  function renderAnswer(data) {
+    var text = (data.answer || '').trim();
+    if (!text) {
+      var reason = data.finish_reason;
+      renderAnswerMessage(
+        reason === 'no_sources' || reason === 'no_relevant_sources'
+          ? 'the corpus has nothing that answers this question.'
+          : 'no answer was generated.'
+      );
+      return;
+    }
+    var cites = data.citations || [];
+    var citeByIndex = {};
+    cites.forEach(function (c) {
+      citeByIndex[String(c.index)] = {
+        citation: c.citation || c.title || '',
+        url: urlByDoc[c.document_id] || null
+      };
+    });
+
+    answerEl.innerHTML = '';
+    var card = document.createElement('div');
+    card.className = 'answer-card';
+    var label = document.createElement('div');
+    label.className = 'answer-label';
+    label.textContent = 'generated answer';
+    card.appendChild(label);
+
+    var body = document.createElement('div');
+    body.className = 'answer-body';
+    body.innerHTML = answerHTML(text, citeByIndex);
+    card.appendChild(body);
+
+    var shown = cites.filter(function (c) { return c.cited; });
+    if (!shown.length) shown = cites;
+    var seenDocs = {};
+    shown = shown.filter(function (c) {
+      var key = c.document_id || c.citation || c.title;
+      if (seenDocs[key]) return false;
+      seenDocs[key] = true;
+      return true;
+    });
+    if (shown.length) {
+      var list = document.createElement('div');
+      list.className = 'answer-cites';
+      shown.forEach(function (c) {
+        var url = urlByDoc[c.document_id];
+        var line = document.createElement(url ? 'a' : 'span');
+        if (url) {
+          line.href = url;
+          line.target = '_blank';
+          line.rel = 'noopener noreferrer';
+        }
+        line.textContent = '[' + c.index + '] ' + (c.citation || c.title);
+        list.appendChild(line);
+      });
+      card.appendChild(list);
+    }
+    answerEl.appendChild(card);
+  }
+
+  function renderResults(data) {
+    var hits = data.results || [];
+    hits.forEach(function (hit) {
+      if (hit.document_id && hit.url) urlByDoc[hit.document_id] = hit.url;
+    });
+    if (!hits.length) {
+      status.textContent = 'no passages matched';
+      renderMessage('no matching passages. try a different phrasing or a firm name.');
+      return;
+    }
+    status.textContent = hits.length + (hits.length === 1 ? ' result' : ' results') + ' for “' + data.question + '”';
+
+    hits.forEach(function (hit) {
+      var article = document.createElement('article');
+      article.className = 'hit';
+
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      var pill = document.createElement('span');
+      pill.className = 'pill';
+      pill.textContent = hit.source || 'source';
+      meta.appendChild(pill);
+      article.appendChild(meta);
+
+      var title = document.createElement('h2');
+      title.textContent = hit.title;
+      article.appendChild(title);
+
+      var snippet = document.createElement('p');
+      snippet.className = 'snippet';
+      snippet.textContent = hit.snippet + (hit.truncated ? '…' : '');
+      article.appendChild(snippet);
+
+      var cite;
+      if (hit.url) {
+        cite = document.createElement('a');
+        cite.href = hit.url;
+        cite.target = '_blank';
+        cite.rel = 'noopener noreferrer';
+      } else {
+        cite = document.createElement('span');
+      }
+      cite.className = 'cite';
+      cite.textContent = hit.citation;
+      article.appendChild(cite);
+
+      results.appendChild(article);
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    ask(input.value);
+  });
+
+  document.querySelectorAll('.example').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      input.value = btn.textContent.trim();
+      ask(input.value);
+    });
+  });
+})();
+</script>

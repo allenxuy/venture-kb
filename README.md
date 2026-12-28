@@ -1,6 +1,8 @@
-# My Scientific KB
+# Venture KB
 
-A short description of your domain.
+A searchable, citable knowledge base over VC firms' public research articles.
+
+Project-specific notes, the sync pipeline, and the roadmap for continuous updates live in [docs/venture-kb.md](docs/venture-kb.md).
 
 Built from [Sci RAG Kit](https://github.com/sustainability-software-lab/sci-rag-kit): hybrid GraphRAG retrieval on PostgreSQL,
 grounded answers with citations, an evaluation harness, and REST plus MCP
